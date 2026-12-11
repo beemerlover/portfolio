@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vilkuksix – Roblox Developer &amp; Content Creator</title>
+<meta name="description" content="Vilkuksix, Roblox developer and TikTok content creator. Director at Variety Studios. 5 years of Node.js, Discord.js and JavaScript.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f7fb; --card:#ffffff; --ink:#111a2e; --muted:#5a6680; --line:#dde3ee;
+  --accent:#2f5bff; --red:#ff5252; --yellow:#ffc531; --green:#2fcf86;
+  --font:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e1424;--card:#161e34;--ink:#eef2fb;--muted:#9aa6c2;--line:#27314e;--accent:#7f9bff}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.7 var(--font)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.5rem}
+
+header{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 0;gap:1rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.7rem;font-weight:800;text-decoration:none}
+.studs{display:flex;gap:3px}
+.studs i{width:.6rem;height:.6rem;border-radius:2px;display:block}
+nav{display:flex;gap:1.6rem}
+nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.97rem}
+nav a:hover{color:var(--ink)}
+
+.hero{padding:3.5rem 0 4rem;display:grid;gap:2.5rem;align-items:start}
+@media(min-width:820px){.hero{grid-template-columns:1.5fr 1fr}}
+.role{color:var(--accent);font-weight:700;margin:0 0 .8rem}
+h1{font:800 clamp(2.8rem,7vw,4.6rem)/1.02 var(--font);letter-spacing:-.035em;margin:0 0 1.2rem}
+.lead{font-size:1.2rem;color:var(--muted);max-width:34rem;margin:0 0 1.8rem}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:.75rem 1.5rem;border-radius:.6rem;background:var(--accent);color:#fff;margin:0 .5rem .5rem 0;border:2px solid var(--accent)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{filter:brightness(1.1)}
+
+.glance{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.4rem 1.5rem;border-top:5px solid var(--accent)}
+.glance h2{font-size:.95rem;margin:0 0 .8rem;color:var(--muted);font-weight:700}
+.glance dl{margin:0}
+.glance div{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.glance div:last-child{border:0}
+.glance dt{color:var(--muted)}
+.glance dd{margin:0;font-weight:700;text-align:right}
+
+section{padding:3.2rem 0;border-top:1px solid var(--line)}
+h2.title{font:800 1.9rem/1.2 var(--font);letter-spacing:-.02em;margin:0 0 1.6rem}
+.about{max-width:42rem}
+.about p{margin:0 0 1rem;color:var(--muted)}
+.about p:first-child{color:var(--ink)}
+
+.skills{display:grid;gap:1.1rem;max-width:36rem}
+.skill .row{display:flex;justify-content:space-between;font-weight:700;font-size:.97rem}
+.skill .row span:last-child{color:var(--muted);font-weight:500}
+.bar{height:.55rem;background:var(--line);border-radius:99px;overflow:hidden;margin-top:.35rem}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--accent);transition:width .9s ease}
+
+.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr))}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.4rem;border-top:5px solid var(--c);text-decoration:none;display:flex;flex-direction:column}
+a.proj:hover{border-color:var(--c)}
+.proj h3{font-size:1.2rem;margin:0 0 .4rem}
+.proj p{color:var(--muted);margin:0 0 1rem;flex:1;font-size:.99rem}
+.chip{align-self:flex-start;font-size:.82rem;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:.1rem .75rem;color:var(--muted)}
+
+.roleBox{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.6rem;max-width:42rem}
+.roleBox h3{margin:0 0 .5rem;font-size:1.15rem}
+.roleBox p{margin:0;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);padding:3rem 0 3.5rem}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap}
+footer h2{margin:0 0 .3rem;font-size:1.5rem}
+footer p{margin:0;color:var(--muted)}
+.dc{font-weight:800;background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.7rem 1.2rem}
+small{display:block;text-align:center;color:var(--muted);padding-bottom:2rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="#top" aria-label="Back to top">
+      <span class="studs" aria-hidden="true"><i style="background:var(--red)"></i><i style="background:var(--yellow)"></i><i style="background:var(--green)"></i><i style="background:var(--accent)"></i></span>
+      <span id="logo"></span>
+    </a>
+    <nav aria-label="Main"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#role">Role</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <p class="role" id="roleline"></p>
+        <h1 id="name"></h1>
+        <p class="lead" id="tagline"></p>
+        <a class="btn" href="#projects">View projects</a>
+        <a class="btn ghost" id="tt" href="#" target="_blank" rel="noopener">TikTok</a>
+        <a class="btn ghost" id="gh" href="#" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <aside class="glance" aria-label="At a glance">
+        <h2>At a glance</h2>
+        <dl id="glance"></dl>
+      </aside>
+    </div>
+
+    <section id="about">
+      <h2 class="title">About</h2>
+      <div class="about" id="about-text"></div>
+    </section>
+
+    <section id="skills">
+      <h2 class="title">Skills</h2>
+      <div class="skills" id="skill-list"></div>
+    </section>
+
+    <section id="projects">
+      <h2 class="title">Projects</h2>
+      <div class="grid" id="project-list"></div>
+    </section>
+
+    <section id="role">
+      <h2 class="title">Role at Variety Studios</h2>
+      <div class="roleBox">
+        <h3 id="role-title"></h3>
+        <p id="role-text"></p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer id="contact">
+  <div class="wrap">
+    <div><h2>Get in touch</h2><p id="contact-text"></p></div>
+    <div><span class="dc" id="discord"></span> <a class="dc" id="tt2" href="#" target="_blank" rel="noopener" style="text-decoration:none"></a></div>
+  </div>
+</footer>
+<small id="copy"></small>
+
+<script>
+/* ============ EDIT THIS PART ============ */
+const CONFIG = {
+  name: "Vilkuksix",
+  title: "Roblox Developer & Content Creator",
+  tiktok: "crxzyrblx",
+  githubUser: "Beemerlover",
+  discord: "beemerlover.",             // the dot at the end is part of the username
+  role: "Director",
+  studio: "Variety Studios",
+  tagline: "I build Roblox experiences, Discord bots and websites, and share the process as a content creator on TikTok.",
+  about: [
+    "I'm a Roblox developer and content creator with 5 years of experience in JavaScript, Node.js and Discord.js, and 1 year in HTML and CSS.",
+    "I'm a director at Variety Studios, where I support the studio's projects, including the Roblox game Perfect Impact. I also build Discord bots and websites, and post content on TikTok."
+  ],
+  roleTitle: "Director, Variety Studios",
+  roleText: "I don't lead a single project. I support all of the studio's projects, helping wherever the team needs it, including Perfect Impact.",
+  contactText: "Have a project, a collaboration or an idea? Message me on Discord or TikTok.",
+  skills: [
+    { name: "JavaScript", years: 5, level: 90 },
+    { name: "Node.js", years: 5, level: 90 },
+    { name: "Discord.js", years: 5, level: 90 },
+    { name: "HTML", years: 1, level: 50 },
+    { name: "CSS", years: 1, level: 50 }
+  ],
+  // Add a url to make a card clickable (Roblox game, GitHub repo...). No url = plain card.
+  projects: [
+    { title: "Perfect Impact", color: "var(--red)", description: "A Roblox game made for the Variety Studios group.", tech: "Roblox", url: "" },
+    { title: "Discord bots", color: "var(--accent)", description: "Bots for communities, built with Discord.js and Node.js.", tech: "Discord.js", url: "" },
+    { title: "Websites", color: "var(--green)", description: "Simple sites built with HTML, CSS and JavaScript.", tech: "HTML & CSS", url: "" }
+  ]
+};
+/* ========================================= */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+document.title = CONFIG.name + " – " + CONFIG.title;
+$("logo").textContent = CONFIG.name;
+$("name").textContent = CONFIG.name;
+$("roleline").textContent = CONFIG.title;
+$("tagline").textContent = CONFIG.tagline;
+$("gh").href = "https://github.com/" + CONFIG.githubUser;
+const ttUrl = "https://www.tiktok.com/@" + CONFIG.tiktok;
+$("tt").href = ttUrl; $("tt2").href = ttUrl; $("tt2").textContent = "TikTok: @" + CONFIG.tiktok;
+$("about-text").innerHTML = CONFIG.about.map(p => "<p>" + esc(p) + "</p>").join("");
+$("role-title").textContent = CONFIG.roleTitle;
+$("role-text").textContent = CONFIG.roleText;
+$("contact-text").textContent = CONFIG.contactText;
+$("discord").textContent = "Discord: " + CONFIG.discord;
+$("copy").textContent = "© " + new Date().getFullYear() + " " + CONFIG.name;
+
+const years = Math.max(...CONFIG.skills.map(s => s.years));
+$("glance").innerHTML = [
+  ["Role", CONFIG.role],
+  ["Studio", CONFIG.studio],
+  ["TikTok", "@" + CONFIG.tiktok],
+  ["Experience", years + "+ years"],
+  ["Discord", CONFIG.discord]
+].map(r => "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>").join("");
+
+$("skill-list").innerHTML = CONFIG.skills.map(s =>
+  '<div class="skill"><div class="row"><span>' + esc(s.name) + '</span><span>' + s.years + (s.years === 1 ? ' year' : ' years') + '</span></div>' +
+  '<div class="bar"><i data-w="' + s.level + '"></i></div></div>').join("");
+
+$("project-list").innerHTML = CONFIG.projects.map(p => {
+  const inner = '<h3>' + esc(p.title) + '</h3><p>' + esc(p.description) + '</p><span class="chip">' + esc(p.tech) + '</span>';
+  const st = ' style="--c:' + esc(p.color) + '"';
+  return p.url ? '<a class="proj"' + st + ' href="' + esc(p.url) + '" target="_blank" rel="noopener">' + inner + '</a>'
+               : '<div class="proj"' + st + '>' + inner + '</div>';
+}).join("");
+
+const fill = () => document.querySelectorAll(".bar i").forEach(b => b.style.width = b.dataset.w + "%");
+if ("IntersectionObserver" in window){
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting){ fill(); o.disconnect(); } }, {threshold:.3}).observe($("skills"));
+} else fill();
+</script>
+</body>
+</html>
